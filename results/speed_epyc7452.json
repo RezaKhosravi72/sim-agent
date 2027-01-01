@@ -1,0 +1,10 @@
+{
+ "machine": "x86_64",
+ "million_updates_per_second": {
+  "fdtd, 1000 cells": 42.4,
+  "fdtd, 10000 cells": 240.2,
+  "fdtd, 100000 cells": 466.5,
+  "fdtd, 1000000 cells": 224.3,
+  "transfer matrix": 17.0
+ }
+}

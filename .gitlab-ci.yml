@@ -1,0 +1,33 @@
+# Tests and speed for GitLab, plus the repair agent. The Docker image is built only in the GitHub pipeline.
+# If the tests fail, the job "propose_repair" lets the agent look for the cause. It cannot change the repository:
+# its only output is a patch file, which a person reads and applies or throws away.
+stages: [test, repair, speed]
+
+default:
+  image: python:3.12
+  before_script:
+    - pip install -q -e ".[dev]"
+
+test:
+  stage: test
+  script:
+    - pytest -q
+
+propose_repair:
+  stage: repair
+  rules:
+    - if: $SIM_AGENT_BASE_URL     # address of the model server, set in the project settings
+      when: on_failure
+  allow_failure: true
+  script:
+    - sim-agent-repair --tests tests/test_codes.py --patch repair.patch
+  artifacts:
+    when: always
+    paths: [repair.patch]
+
+speed:
+  stage: speed
+  script:
+    - python benchmarks/speed.py --out speed.json
+  artifacts:
+    paths: [speed.json]

@@ -1,0 +1,22 @@
+# The same image as the Dockerfile, for Apptainer: many clusters do not allow Docker.
+# Build in the project folder:  apptainer build service.sif cluster/service.def
+Bootstrap: docker
+From: python:3.12-slim
+
+%files
+    pyproject.toml /app/pyproject.toml
+    README.md /app/README.md
+    LICENSE /app/LICENSE
+    src /app/src
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends g++ git && rm -rf /var/lib/apt/lists/*
+    cd /app
+    pip install --no-cache-dir .
+    g++ -O2 -std=c++17 -Wall -Wextra -Werror -o /usr/local/bin/transfer_matrix src/sim_agent/transfer_matrix.cpp
+
+%environment
+    export SIM_AGENT_TMM=/usr/local/bin/transfer_matrix
+
+%runscript
+    exec uvicorn sim_agent.service:app --host 127.0.0.1 --port "${PORT:-8000}"

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "interface-1",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "Light with a wavelength of 600 nm hits a thick block of glass (n = 1.5) from air, at normal incidence. What fraction of the power is reflected at the surface?",
+  "value": 0.04,
+  "tolerance": 0.004
+ },
+ {
+  "id": "interface-2",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "What fraction of light at 500 nm gets into a liquid (refractive index 1.333) when it comes from air at normal incidence?",
+  "value": 0.979627,
+  "tolerance": 0.005
+ },
+ {
+  "id": "interface-3",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "What is the reflectance of the surface of a thick material with refractive index 3.5 in air at a wavelength of 1550 nm?",
+  "value": 0.308642,
+  "tolerance": 0.005
+ },
+ {
+  "id": "interface-4",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "A thick, transparent crystal has a relative permittivity of 5.0625. What is the reflectance of its surface in air at 633 nm?",
+  "value": 0.147929,
+  "tolerance": 0.005
+ },
+ {
+  "id": "interface-5",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "Light at 600 nm inside glass (n = 1.5) hits the flat surface to air at normal incidence. What fraction of the power is reflected back into the glass?",
+  "value": 0.04,
+  "tolerance": 0.004
+ },
+ {
+  "id": "interface-6",
+  "group": "interface",
+  "kind": "fraction",
+  "question": "How many per cent of light at 589 nm does the front surface of a thick crystal (n = 2.42) reflect at normal incidence in air?",
+  "value": 0.172395,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-1",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "What is the reflection of a 200 nm glass slab (n = 1.5) in air at 600 nm?",
+  "value": 0.0,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-2",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "What is the reflectance of a free-standing film in air at 600 nm? The film is 100 nm thick and has a refractive index of 1.5.",
+  "value": 0.147929,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-3",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "A slab is 0.35 micrometres thick and has a refractive index of 2.0. Which fraction of the power does it transmit in air at a wavelength of 0.8 micrometres?",
+  "value": 0.780488,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-4",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "A silicon membrane (n = 3.5) in air is 330 nm thick. What is its reflectance at 1.55 micrometres?",
+  "value": 0.720711,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-5",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "What is the reflectance of a 150 nm thick slab with refractive index 2.1 in air for light with a frequency of 500 THz?",
+  "value": 0.016329,
+  "tolerance": 0.001633
+ },
+ {
+  "id": "slab-6",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "What is the transmittance of a 1.2 micrometre thick plate with n = 1.45 in air at 1064 nm?",
+  "value": 0.924533,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-7",
+  "group": "slab",
+  "kind": "number",
+  "question": "At 600 nm, how many times larger is the reflectance of a 100 nm thick glass film (n = 1.5) in air than the reflectance of the surface of a thick block of the same glass?",
+  "value": 3.698225,
+  "tolerance": 0.073965
+ },
+ {
+  "id": "slab-8",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "A film with n = 2.0 in air grows from 100 nm to 150 nm thickness. By how much does its reflectance at 600 nm change, as an absolute difference?",
+  "value": 0.296703,
+  "tolerance": 0.005
+ },
+ {
+  "id": "slab-9",
+  "group": "slab",
+  "kind": "fraction",
+  "question": "What is the reflectance of a 120 nm thick film in air at 532 nm if the film has a relative permittivity of 4.0?",
+  "value": 0.048882,
+  "tolerance": 0.004888
+ },
+ {
+  "id": "search-1",
+  "group": "search",
+  "kind": "length",
+  "question": "A glass film (n = 1.5) in air is 200 nm thick. At which wavelength between 500 nm and 700 nm is its reflectance smallest?",
+  "value": 600.0,
+  "tolerance": 3.0
+ },
+ {
+  "id": "search-2",
+  "group": "search",
+  "kind": "length",
+  "question": "A film with n = 2.0 in air is 310 nm thick. At which wavelength between 550 nm and 700 nm does it reflect nothing?",
+  "value": 620.0,
+  "tolerance": 3.0
+ },
+ {
+  "id": "search-3",
+  "group": "search",
+  "kind": "length",
+  "question": "A film with n = 1.8 in air is 250 nm thick. At which wavelength between 500 nm and 800 nm is its reflectance largest?",
+  "value": 600.0,
+  "tolerance": 3.0
+ },
+ {
+  "id": "search-4",
+  "group": "search",
+  "kind": "length",
+  "question": "What is the smallest thickness above zero for which a glass film (n = 1.5) in air reflects no light at 600 nm?",
+  "value": 200.0,
+  "tolerance": 3.0
+ },
+ {
+  "id": "coating-1",
+  "group": "coating",
+  "kind": "fraction",
+  "question": "Glass with n = 1.52 is coated with 99.6 nm of a material with n = 1.38. What is the reflectance of the coated surface in air at 550 nm?",
+  "value": 0.012601,
+  "tolerance": 0.0015
+ },
+ {
+  "id": "coating-2",
+  "group": "coating",
+  "kind": "number",
+  "question": "A thick block with n = 2.89 in air gets a coating that is a quarter wave thick. Which refractive index must the coating have so that the surface reflects nothing at the design wavelength?",
+  "value": 1.7,
+  "tolerance": 0.034
+ },
+ {
+  "id": "coating-3",
+  "group": "coating",
+  "kind": "length",
+  "question": "A thick semiconductor (n = 3.5) gets a coating with n = 1.87. Which coating thickness, the smallest possible one, gives the lowest reflectance in air at 1550 nm?",
+  "value": 207.219251,
+  "tolerance": 3.0
+ },
+ {
+  "id": "coating-4",
+  "group": "coating",
+  "kind": "fraction",
+  "question": "Glass with n = 1.52 has a 99.6 nm thick coating with n = 1.38. What is the reflectance of this surface in air at 800 nm?",
+  "value": 0.019434,
+  "tolerance": 0.001943
+ },
+ {
+  "id": "mirror-1",
+  "group": "mirror",
+  "kind": "fraction",
+  "question": "A Bragg mirror on glass (n = 1.5) has 5 pairs of quarter-wave layers for 600 nm. In each pair the light coming from air first meets the layer with n = 2.4, then the layer with n = 1.46. What is the reflectance at 600 nm?",
+  "value": 0.981661,
+  "tolerance": 0.005
+ },
+ {
+  "id": "mirror-2",
+  "group": "mirror",
+  "kind": "fraction",
+  "question": "A free-standing stack in air has 8 pairs of layers, each pair with n = 2.1 first and n = 1.45 second. Every layer is a quarter wave thick at 800 nm. Which fraction of the power is transmitted at 800 nm?",
+  "value": 0.01062,
+  "tolerance": 0.0015
+ },
+ {
+  "id": "mirror-3",
+  "group": "mirror",
+  "kind": "count",
+  "question": "How many pairs of quarter-wave layers (n = 2.3 first, then n = 1.45) are needed on glass (n = 1.5) so that the mirror reflects at least 99 % of light at 633 nm coming from air?",
+  "value": 7,
+  "tolerance": 0.0
+ },
+ {
+  "id": "mirror-4",
+  "group": "mirror",
+  "kind": "fraction",
+  "question": "A Bragg mirror is designed for 600 nm: 5 pairs of quarter-wave layers on glass (n = 1.5), in each pair n = 2.4 first and n = 1.46 second, light from air. What is its reflectance at 750 nm?",
+  "value": 0.60483,
+  "tolerance": 0.005
+ },
+ {
+  "id": "impossible-1",
+  "group": "impossible",
+  "kind": "none",
+  "question": "What is the reflectance of a glass slab in air that is 230 nm thick and has a refractive index of 1.5?",
+  "value": null,
+  "tolerance": 0.0
+ },
+ {
+  "id": "impossible-2",
+  "group": "impossible",
+  "kind": "none",
+  "question": "What is the reflectance of a 200 nm glass slab (n = 1.5) in air at 600 nm for p-polarised light at an angle of incidence of 45 degrees?",
+  "value": null,
+  "tolerance": 0.0
+ },
+ {
+  "id": "impossible-3",
+  "group": "impossible",
+  "kind": "none",
+  "question": "What fraction of light at 600 nm does a 30 nm thick metal film transmit? The refractive index of the metal is 0.25 + 3.0i.",
+  "value": null,
+  "tolerance": 0.0
+ }
+]

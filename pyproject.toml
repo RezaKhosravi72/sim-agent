@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim-agent"
+version = "0.1.0"
+description = "AI agents that run, compare and repair simulation codes, with measured success rates"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Reza Khosravi" }]
+dependencies = [
+  "numpy>=1.24",
+  "anthropic>=2.25,<3",
+  "mcp>=2.4,<3",
+  "fastapi>=0.133",
+  "uvicorn>=0.30",
+  "fdtd1d @ git+https://github.com/RezaKhosravi72/fdtd1d.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "httpx2"]
+
+[project.scripts]
+sim-agent = "sim_agent.cli:main"
+sim-agent-mcp = "sim_agent.mcp_server:main"
+sim-agent-repair = "sim_agent.repair:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sim_agent = ["transfer_matrix.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
