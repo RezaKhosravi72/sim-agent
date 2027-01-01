@@ -52,7 +52,7 @@ The repair agent runs code that a model wrote. Run it in a container, without pa
 
 - The faults were written for this project. They are not a sample of real mistakes.
 - The final questions have the same wording as the questions used for development, with other numbers.
-- Not run yet: the GitHub and GitLab pipelines, the Docker image, and the agents with Claude as the model.
+- Not run yet: the GitLab pipeline, and the agents with Claude as the model.
 - An AI coding agent (Claude Code) wrote the code, the test cases and this text.
 
 ## More

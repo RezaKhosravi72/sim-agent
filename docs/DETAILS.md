@@ -117,10 +117,11 @@ These commands use the context length of the second repair series (131 072 token
 
 | tested | not tested |
 |---|---|
-| the 43 tests, also in a fresh environment | the pipelines on GitHub and GitLab |
-| the web service with a model, in an Apptainer container | the Docker image |
+| the 43 tests, on a cluster and on GitHub | the GitLab pipeline |
+| the web service with a model, in an Apptainer container | the web service with a model, in the Docker image |
 | the MCP server with the MCP Inspector and a small client | the MCP server in Claude Desktop |
 | `sim-agent-repair` with a model and a fault in the file format | the agents with Claude as the model |
+| the Docker image: it builds, and the service starts | |
 
 ## Limits
 
