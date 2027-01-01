@@ -1,4 +1,4 @@
-"""The question agent as a web service. Every run is stored in SQLite.
+"""The question agent as a web service. Every finished run is stored in SQLite.
 
 Start:  uvicorn sim_agent.service:app
 Ask:    curl -X POST localhost:8000/ask -H 'content-type: application/json' -d '{"question": "..."}'
@@ -47,7 +47,7 @@ def post_ask(q: Question, agent=Depends(get_agent)) -> dict:
     try:
         run = agent(q.question)
     except Exception as e:  # the model server is down, the key is missing, ...
-        raise HTTPException(502, f"the model could not be reached: {type(e).__name__}") from e
+        raise HTTPException(502, f"no answer from the model: {type(e).__name__}") from e
     price = PRICES.get(run.model)
     cost = None if price is None else (run.input_tokens * price[0] + run.output_tokens * price[1]) / 1e6
     with closing(database()) as db, db:

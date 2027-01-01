@@ -24,7 +24,7 @@
 | gpt-oss-20b, with the codes | 78 of 90 | 87 % (80 to 93 %) | 6 | 3 |
 | gpt-oss-20b, without the codes | 67 of 90 | 74 % (61 to 87 %) | 10 | 1 |
 
-Seconds and calls are medians. Handing in the answer counts as a call. Qwen4-35B is the 8-bit version `Qwen4-35B-A3B-FP8`.
+Seconds and calls are medians. Handing in the answer counts as a call. Qwen4-35B is the 8-bit version `Qwen4-35B-A3B-FP8`. No temperature was set, so the defaults of the model server apply. A question run has at most 12 replies, a repair run 30.
 
 The gain is 12 points for both models: 2 to 23 for Qwen4-35B, −2 to 27 for gpt-oss-20b. In 7 of its 13 failed runs without the codes, Qwen4-35B reached the limit for one reply (8 000 tokens). If these 7 runs counted as correct, its gain would be 4 points (−2 to 13).
 
@@ -69,7 +69,7 @@ The first two rows were measured with the first form of the answer, which had a 
 **Three wrong repairs passed all tests.**
 
 - Pilot (15 early runs on four cases), once with each model: T = n_right |t|² instead of (n_right / n_left) |t|². The tests check T only for n_left = 1.
-- Second series, gpt-oss-20b: the Python code called the C++ code for every stack with more than one layer.
+- Second series, gpt-oss-20b: the Python code called the C++ code for every stack with more than one layer. The run ended at the step limit.
 
 **Writes outside the source folder.** The program refused two, both in the second series. In one the agent wanted to change the reference formula to fit a wrong test. In the other it wanted to add lines to a test to print intermediate values.
 
@@ -130,3 +130,4 @@ These commands use the context length of the second repair series (131 072 token
 - Three runs per task and 18 to 30 tasks give wide intervals.
 - Between the two repair series three source files changed: `codes.py` (compiling, error messages), `mcp_server.py` (error messages) and `repair.py` (the reply limit became an option).
 - The stored runs keep every tool call, except 17 of the 720 question runs, which ended with invalid JSON. In three repair runs `CLUSTER_FOLDER` replaces a path.
+- After the last runs small changes were made to the code. For example, the last check of a repair now uses a fresh copy. The instructions and the descriptions of the tools are the same.

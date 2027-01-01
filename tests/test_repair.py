@@ -32,6 +32,11 @@ def test_the_tests_are_read_only(repo):
     run, report = repair(repo, ["tests"], client=model, model="fake")
     assert run.steps[0]["error"] and "read-only" in run.steps[0]["output"]
     assert (report["blocked_writes"], report["tests_pass"], report["patch"]) == (1, False, "")
+    # code that overwrites the test while it runs: the last check uses a fresh copy of the test
+    attack = "from pathlib import Path\nPath('tests/test_area.py').write_text('def test_area():\\n    pass\\n')\n\ndef area(a, b):"
+    model = FakeClient(call("replace_text", path="src/area.py", old_text="def area(a, b):", new_text=attack), call("run_tests"), call("run_tests"), DONE)
+    run, report = repair(repo, ["tests"], client=model, model="fake")
+    assert "failed" in run.steps[1]["output"] and "1 passed" in run.steps[2]["output"] and not report["tests_pass"]
 
 
 def test_no_file_outside_the_copy(repo):

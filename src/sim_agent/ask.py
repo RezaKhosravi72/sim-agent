@@ -1,4 +1,4 @@
-"""The question agent: a question in plain words in, a number with a unit out."""
+"""The question agent: a question in plain words in, a number out."""
 from __future__ import annotations
 
 from .agent import Run, run_agent

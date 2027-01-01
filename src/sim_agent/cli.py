@@ -7,9 +7,12 @@ from .ask import ask
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
-    run = ask(sys.argv[1])
+    try:
+        run = ask(sys.argv[1])
+    except Exception as e:  # no traceback for the usual cause: no model server
+        sys.exit(f"no answer ({type(e).__name__}: {e}). Is SIM_AGENT_BASE_URL set, and does the model server run?")
     for i, s in enumerate(run.steps, 1):
         print(f"{i}. {s['tool']}({s['input']})\n   -> {s['output'][:300]}")
     if run.text:

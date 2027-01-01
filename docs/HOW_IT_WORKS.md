@@ -21,13 +21,13 @@ Through two small text files: one with the stack, one with R and T. Reading stop
 
 If the edges of the layers lie on grid points, the error is proportional to the square of the cell size Δ:
 
-$$R(\Delta) = R_0 + C\,\Delta^2$$
+$$R(\Delta) = R_0 + C \Delta^2$$
 
 Here $R_0$ is the exact value and $C$ is a constant.
 
 ![The computed value approaches the exact value on a straight line](figures/grid_error.png)
 
-Each case is computed with Δ and with Δ/2. The difference of the two results is $\tfrac{3}{4}\,C\,\Delta^2$. The error of the finer result is $\tfrac{1}{4}\,C\,\Delta^2$, which is one third of the difference.
+Each case is computed with Δ and with Δ/2. The difference of the two results is $\tfrac{3}{4} C \Delta^2$. The error of the finer result is $\tfrac{1}{4} C \Delta^2$, which is one third of the difference.
 
 If an edge lies between two grid points, this estimate can be much too small or much too large.
 
@@ -43,7 +43,7 @@ An agent is a loop. The language model asks for a tool, which is a Python functi
 
 ## 5. What made the tools better?
 
-Three changes, all measured with gpt-oss-20b:
+Three changes, measured together with gpt-oss-20b:
 
 - The layers are now two plain lists. Before, they were a list of records, and the model got the field names wrong.
 - The answer says what kind of number it is.
@@ -59,7 +59,7 @@ These are the development questions, on which the tools were improved. The bar w
 
 ![Correct answers with and without the codes](figures/questions.png)
 
-The 95 % interval shows how much the result would change with other questions. Draw 30 times at random from the 30 questions, with repetition, and compute the success rate. Repeat this 10 000 times. The interval holds the middle 95 % of the results (bootstrap). Whole questions are drawn, because the three runs of one question are not independent.
+The 95 % interval shows how much the result would change with other questions of the same kind. Draw 30 times at random from the 30 questions, with repetition, and compute the success rate. Repeat this 10 000 times. The interval holds the middle 95 % of the results (bootstrap). Whole questions are drawn, because the three runs of one question are not independent.
 
 ![Distribution of the success rate for gpt-oss-20b with the codes](figures/interval.png)
 
@@ -77,7 +77,7 @@ It works on a copy of the project. It reads, changes one place and runs the test
 
 Its tools refuse to write outside the source folder. But the tests run code that the model has changed, so the agent should run in a container, without passwords or keys.
 
-In the GitLab pipeline a failure in `test_codes.py` starts the repair agent, if a model server is set.
+In the GitLab pipeline a failure in `test_codes.py` starts the repair agent, if a model server is set. This was not tried yet.
 
 ![The two pipeline files. GitHub: build, test, speed, Docker image. GitLab: test and speed; after a failed test the repair agent proposes a patch](figures/pipeline.png)
 
@@ -91,9 +91,9 @@ If the test is wrong, the agent must change nothing and name the test as the fau
 
 Why the second check is needed: the C++ code must write
 
-$$T = \frac{n_\text{right}}{n_\text{left}}\,|t|^2$$
+$$T = \frac{n_\text{right}}{n_\text{left}} |t|^2$$
 
-Here $t$ is the transmitted amplitude, and $n_\text{left}$, $n_\text{right}$ are the refractive indices on the two sides. In two runs the agent wrote $n_\text{right}\,|t|^2$. All tests passed, because they check $T$ only for $n_\text{left} = 1$. A hidden number with $n_\text{left} = 1.7$ showed the error.
+Here $t$ is the transmitted amplitude, and $n_\text{left}$, $n_\text{right}$ are the refractive indices on the two sides. In two runs the agent wrote $n_\text{right} |t|^2$. All tests passed, because they check $T$ only for $n_\text{left} = 1$. A hidden number with $n_\text{left} = 1.7$ showed the error.
 
 ## 10. How fast are the codes?
 

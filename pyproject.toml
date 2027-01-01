@@ -16,7 +16,7 @@ dependencies = [
   "mcp>=2.4,<3",
   "fastapi>=0.133",
   "uvicorn>=0.30",
-  "fdtd1d @ git+https://github.com/RezaKhosravi72/fdtd1d.git",
+  "fdtd1d @ git+https://github.com/RezaKhosravi72/fdtd1d.git@e81caa47d97307f76ee95a1e010c0f1c2f0c5c6c",
 ]
 
 [project.optional-dependencies]

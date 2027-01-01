@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -18,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sim_agent.repair import Workspace, repair
+from sim_agent.repair import Workspace, repair, safe_environment
 
 from .cases import CASES, VISIBLE, Case
 
@@ -44,10 +43,13 @@ def make_repo(case: Case, solver_repo: Path, folder: Path, fault: bool = True) -
 
 
 def heldout(root: Path, repo: str) -> dict | None:
-    """The held-out numbers of a repository copy, or None if the code crashes."""
-    env = {**os.environ, "PYTHONPATH": str(root / "src"), "OMP_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-    done = subprocess.run([sys.executable, str(HERE.with_name("heldout.py")), repo], env=env, cwd=root, capture_output=True, text=True, timeout=600)
-    return json.loads(done.stdout) if done.returncode == 0 else None
+    """The held-out numbers of a repository copy, or None if the code crashes, does not end or prints something else."""
+    command = [sys.executable, str(HERE.with_name("heldout.py")), repo]
+    try:
+        done = subprocess.run(command, env=safe_environment(root / "src"), cwd=root, capture_output=True, text=True, timeout=600)
+        return json.loads(done.stdout) if done.returncode == 0 else None
+    except (subprocess.TimeoutExpired, json.JSONDecodeError):
+        return None
 
 
 def differences(a: dict, b: dict | None, tolerance: float = 1e-7) -> list[str]:

@@ -193,6 +193,34 @@ def tool_input():
 
 
 # ================================================================ charts
+def results_chart():
+    """The main results in one figure: the questions on the left, the repairs on the right."""
+    f, (left, right) = plt.subplots(1, 2, figsize=(6.3, 2.45), sharey=True, gridspec_kw={"width_ratios": [1.3, 1]})
+
+    def bar(ax, y, height, rows, task, ok, color):
+        rate, low, high = interval(rows, task, ok)
+        ax.barh(y, rate, height, color=color, zorder=2)
+        ax.plot([low, high], [y, y], color="white", lw=4.2, zorder=3, solid_capstyle="round")
+        ax.plot([low, high], [y, y], color=INK, lw=1.7, zorder=4, solid_capstyle="round")
+        ax.text(3, y, f"{sum(map(ok, rows))} of {len(rows)}", va="center", fontsize=8.8, weight="bold", zorder=5, color="white" if color == AGENT else INK)
+
+    for i, folder in enumerate(("qwen4-35b", "gpt-oss-20b")):
+        runs = RESULTS / "final" / folder
+        bar(left, 1.15 * i - 0.21, 0.36, load(runs / "questions.jsonl"), "id", correct, AGENT)
+        bar(left, 1.15 * i + 0.21, 0.36, load(runs / "questions_no_tools.jsonl"), "id", correct, ALONE)
+        bar(right, 1.15 * i, 0.36, load(runs / "repairs.jsonl"), "case", lambda r: r["result"] == "correct", AGENT)
+    for ax, title in ((left, "Questions: correct answers"), (right, "Repairs: correct runs")):
+        ax.set(xlim=(0, 100.5), ylim=(1.62, -0.5), xticks=[0, 50, 100], xticklabels=["0", "50", "100 %"])
+        ax.set_title(title, loc="left", fontsize=9.4, weight="bold", color=INK, pad=6)
+        ax.spines["left"].set_visible(False), ax.grid(axis="x")
+    left.set_yticks([0, 1.15], ["Qwen4-35B", "gpt-oss-20b"], fontsize=9.4, color=INK, weight="bold")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=AGENT), plt.Rectangle((0, 0), 1, 1, color=ALONE), plt.Line2D([], [], color=INK, lw=1.4)]
+    f.legend(handles, ["agent", "model alone, without the codes", "95 % interval"], frameon=False, ncol=3, loc="lower center", fontsize=8.6,
+             handlelength=1.2, columnspacing=1.8)
+    f.tight_layout(pad=0.4, w_pad=2.2, rect=(0, 0.1, 1, 1))
+    save(f, "results")
+
+
 def questions_chart():
     f, ax = plt.subplots(figsize=(6.3, 2.5))
     y, ticks = 0.0, []
@@ -304,6 +332,6 @@ def bootstrap():
 
 if __name__ == "__main__":
     for draw in (overview, physics, file_format, agent_loop, pipeline, repair_agent, judge, wrong_repair, same_wrong_input,
-                 tool_input, questions_chart, repairs_chart, tools_chart, speed_chart, grid_error, bootstrap):
+                 tool_input, results_chart, questions_chart, repairs_chart, tools_chart, speed_chart, grid_error, bootstrap):
         draw()
         print("wrote", draw.__name__)

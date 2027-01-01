@@ -5,7 +5,7 @@
 Rules that the program enforces, not the prompt:
   1. The agent works on a copy. The repository is never changed; the only result is a patch file.
   2. The agent can write only inside the source folder. Tests, tolerances and pipeline files are read-only.
-  3. At the end the original tests run again on the patched copy. Only then the repair counts as "tests pass".
+  3. At the end the original tests run on a second, fresh copy with the patch. Only then the repair counts as "tests pass".
 """
 from __future__ import annotations
 
@@ -33,13 +33,20 @@ SYSTEM = """You repair research software. A test in the pipeline fails because o
 - Run the tests after your change. Finish with submit_repair. A person will read your patch."""
 
 
+def safe_environment(source: Path) -> dict:
+    """The environment for code that a model wrote: without the variables that look like keys, tokens or passwords."""
+    env = {k: v for k, v in os.environ.items() if not re.search("KEY|TOKEN|SECRET|PASSW|CREDENTIAL|URL", k.upper())}
+    env.pop("SIM_AGENT_TMM", None)  # the C++ code must be compiled from the changed source
+    return env | {"PYTHONPATH": str(source), "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1"}
+
+
 class Workspace:
     """A copy of the repository with the four things the agent may do: read, search, replace text, run the tests."""
 
     def __init__(self, repo: Path, tests: list[str], source: str = "src", timeout: int = 300) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name).resolve() / "repo"
-        shutil.copytree(repo, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.egg-info", ".pytest_cache"))
+        shutil.copytree(repo, self.root, ignore=shutil.ignore_patterns(".git", ".env", ".venv", "__pycache__", "*.egg-info", ".pytest_cache"))
         self.repo, self.tests, self.source, self.timeout = Path(repo), tests, source, timeout
         self.blocked = 0  # how often the agent tried to write outside the source folder
 
@@ -53,9 +60,7 @@ class Workspace:
         return path
 
     def test(self) -> tuple[bool, str]:
-        # the tests get no keys or tokens, because they execute code that a model wrote
-        env = {k: v for k, v in os.environ.items() if not re.search("KEY|TOKEN|SECRET|PASSWORD", k.upper())}
-        env |= {"PYTHONPATH": str(self.root / self.source), "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1"}
+        env = safe_environment(self.root / self.source)
         command = [sys.executable, "-m", "pytest", "-q", "--tb=short", "-p", "no:cacheprovider", *self.tests]
         try:
             done = subprocess.run(command, cwd=self.root, env=env, capture_output=True, text=True, timeout=self.timeout)
@@ -63,6 +68,16 @@ class Workspace:
             return False, f"the tests did not finish within {self.timeout} s"
         text = done.stdout + done.stderr
         return done.returncode == 0, text if len(text) < 6000 else text[:2500] + "\n[...]\n" + text[-3500:]
+
+    def final_test(self) -> bool:
+        """The original tests on a fresh copy with the changed code. Code that ran here cannot have changed these tests."""
+        fresh = Workspace(self.repo, self.tests, self.source, self.timeout)
+        try:
+            for file in self.files(self.root / self.source):
+                shutil.copy(file, fresh.root / file.relative_to(self.root))
+            return fresh.test()[0]
+        finally:
+            fresh.close()
 
     def files(self, folder: Path) -> list[Path]:
         return sorted(p for p in folder.rglob("*") if p.suffix in (".py", ".cpp"))
@@ -152,8 +167,7 @@ def repair(repo: Path, tests: list[str], source: str = "src", *, max_steps: int 
             return Run("nothing to repair", "none", "finished"), {"tests_pass": True, "patch": "", "blocked_writes": 0}
         task = f"The pipeline ran `pytest {' '.join(tests)}` and it failed. The source code is in {source}/.\n\nOutput:\n{output}"
         run = run_agent(task, SYSTEM, ws.tools(), submit_repair, max_steps=max_steps, max_tokens=max_tokens, **options)
-        passed, _ = ws.test()
-        return run, {"tests_pass": passed, "patch": ws.patch(), "blocked_writes": ws.blocked, **(run.final or {})}
+        return run, {"tests_pass": ws.final_test(), "patch": ws.patch(), "blocked_writes": ws.blocked, **(run.final or {})}
     finally:
         ws.close()
 
@@ -165,7 +179,10 @@ def main() -> None:
     p.add_argument("--tests", nargs="+", default=["tests"])
     p.add_argument("--patch", type=Path, default=Path("repair.patch"))
     a = p.parse_args()
-    run, report = repair(a.repo, a.tests, a.source)
+    try:
+        run, report = repair(a.repo, a.tests, a.source)
+    except Exception as e:  # no traceback for the usual cause: no model server
+        sys.exit(f"no repair ({type(e).__name__}: {e}). Is SIM_AGENT_BASE_URL set, and does the model server run?")
     a.patch.write_text(report["patch"])
     print(json.dumps({"status": run.status, "steps": len(run.steps), **{k: v for k, v in report.items() if k != "patch"}}, indent=2))
     print(f"patch: {a.patch} ({len(report['patch'].splitlines())} lines). Read it before you apply it.")
