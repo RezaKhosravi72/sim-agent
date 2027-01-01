@@ -99,7 +99,7 @@ curl -X POST localhost:8001/ask -H 'content-type: application/json' -d '{"questi
 
 **MCP server.** Start `sim-agent-mcp` from a program that speaks the Model Context Protocol.
 
-**Claude as the model.** Without `SIM_AGENT_BASE_URL` and `SIM_AGENT_MODEL` the agents use Claude. They need a key, for example in `ANTHROPIC_API_KEY`. This has not been run yet.
+**Claude as the model.** Without `SIM_AGENT_BASE_URL` and `SIM_AGENT_MODEL` the agents use Claude. They need a key, for example in `ANTHROPIC_API_KEY`. This is prepared, but not tried yet.
 
 **The whole evaluation on a Slurm cluster.** Wait for the first job before you start the next two, and for these before the last line.
 
