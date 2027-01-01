@@ -12,8 +12,8 @@ jobs:
       matrix:
         python: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Build the C++ code (warnings are errors) and install the package
@@ -24,7 +24,7 @@ jobs:
         run: SIM_AGENT_TMM=$PWD/build/transfer_matrix pytest -q
       - name: Speed (stored, not judged, because shared machines scatter too much)
         run: python benchmarks/speed.py --out speed.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: speed-${{ matrix.python }}
           path: speed.json
@@ -33,10 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t sim-agent .
       - name: The service starts and answers
         run: |
-          docker run -d -p 8000:8000 --name s sim-agent
+          docker run -d -p 8000:8000 --name service sim-agent
           for i in $(seq 20); do curl -sf localhost:8000/health && exit 0; sleep 1; done
-          docker logs s; exit 1
+          docker logs service; exit 1
